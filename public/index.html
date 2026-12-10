@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المساعد الذكي — صوت وصورة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+  <header>
+    <div class="brand"><span class="dot"></span> المساعد الذكي</div>
+    <select id="lang" aria-label="لغة الكلام">
+      <option value="ar-IQ">العربية (العراق)</option>
+      <option value="ar-SA">العربية (الفصحى)</option>
+      <option value="en-US">English</option>
+    </select>
+  </header>
+
+  <main>
+    <button id="avatar" class="avatar" aria-label="المساعد — اضغط لمقاطعته">
+      <span class="ring"></span>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3b4a7a"/>
+            <stop offset="1" stop-color="#1c2444"/>
+          </linearGradient>
+        </defs>
+        <rect x="30" y="34" width="140" height="132" rx="46" fill="url(#skin)" stroke="#6f86d6" stroke-width="2"/>
+        <g class="eyes">
+          <ellipse class="eye" cx="72" cy="88" rx="11" ry="13"/>
+          <ellipse class="eye" cx="128" cy="88" rx="11" ry="13"/>
+        </g>
+        <ellipse id="mouth" cx="100" cy="132" rx="20" ry="3"/>
+      </svg>
+    </button>
+
+    <p id="status" class="status" role="status">اضغط زر الاتصال وابدأ احچي</p>
+
+    <section class="captions" aria-live="polite">
+      <p id="userLine" class="line user"></p>
+      <p id="agentLine" class="line agent"></p>
+    </section>
+
+    <div id="pip" class="pip" hidden>
+      <video id="cam" autoplay playsinline muted></video>
+      <button id="flip" title="تبديل الكاميرا" aria-label="تبديل الكاميرا">⟲</button>
+    </div>
+  </main>
+
+  <footer>
+    <form id="textForm">
+      <input id="textInput" type="text" autocomplete="off" placeholder="أو اكتب رسالتك هنا…">
+      <button type="submit" aria-label="إرسال">➤</button>
+    </form>
+    <div class="controls">
+      <button id="camBtn" class="round" aria-pressed="false" title="الكاميرا">
+        <svg viewBox="0 0 24 24"><path d="M4 6h10a2 2 0 0 1 2 2v1.5l4-2.5v10l-4-2.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
+        <span>الكاميرا</span>
+      </button>
+      <button id="callBtn" class="round call" title="اتصال">
+        <svg class="i-call" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-7 9a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2a5 5 0 0 1-10 0H5z"/></svg>
+        <svg class="i-end" viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.600 19 19 17.600 13.400 12 19 6.400 17.600 5 12 10.600z"/></svg>
+        <span class="t-call">اتصال</span><span class="t-end">إنهاء</span>
+      </button>
+      <button id="stopBtn" class="round" title="قاطع المساعد">
+        <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        <span>قاطعه</span>
+      </button>
+    </div>
+    <p id="hint" class="hint" hidden></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
