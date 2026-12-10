@@ -10,7 +10,7 @@ const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 // Optional shared passcode. Required when hosted publicly (e.g. a Hugging Face
 // Space) so strangers who find the link cannot spend the API key.
 const ACCESS_CODE = process.env.ACCESS_CODE || "";
-const HOSTED = Boolean(process.env.SPACE_ID);
+const HOSTED = Boolean(process.env.SPACE_ID || process.env.RENDER);
 const MAX_TURNS = 30;
 const MAX_TURN_CHARS = 4000;
 
