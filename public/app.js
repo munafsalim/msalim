@@ -227,12 +227,20 @@ async function send(text) {
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Access-Code": localStorage.getItem("accessCode") || "" },
       body: JSON.stringify({ messages: history, image: captureFrame() }),
       signal: abortCtl.signal,
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
+      if (body.needCode) {
+        const code = prompt("اكتب رمز الدخول:");
+        if (code) {
+          localStorage.setItem("accessCode", code.trim());
+          history.pop();
+          return void send(text);
+        }
+      }
       throw new Error(body.error || "صار خطأ بالسيرفر.");
     }
     const reader = res.body.getReader();

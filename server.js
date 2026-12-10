@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -6,6 +7,10 @@ import Anthropic from "@anthropic-ai/sdk";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+// Optional shared passcode. Required when hosted publicly (e.g. a Hugging Face
+// Space) so strangers who find the link cannot spend the API key.
+const ACCESS_CODE = process.env.ACCESS_CODE || "";
+const HOSTED = Boolean(process.env.SPACE_ID);
 const MAX_TURNS = 30;
 const MAX_TURN_CHARS = 4000;
 
@@ -51,11 +56,23 @@ function buildMessages(turns, image) {
   return messages;
 }
 
+function codeMatches(given) {
+  const a = crypto.createHash("sha256").update(String(given ?? "")).digest();
+  const b = crypto.createHash("sha256").update(ACCESS_CODE).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
 const app = express();
 app.use(express.json({ limit: "3mb" }));
 app.use(express.static(path.join(here, "public")));
 
 app.post("/api/chat", async (req, res) => {
+  if (HOSTED && !ACCESS_CODE) {
+    return res.status(503).json({ error: "التطبيق مرفوع بدون رمز دخول. ضيف ACCESS_CODE بإعدادات الاستضافة." });
+  }
+  if (ACCESS_CODE && !codeMatches(req.get("x-access-code"))) {
+    return res.status(403).json({ error: "رمز الدخول غلط.", needCode: true });
+  }
   const { messages: turns, image } = req.body ?? {};
   if (!Array.isArray(turns)) return res.status(400).json({ error: "messages must be an array" });
   if (image != null && (typeof image !== "string" || !/^[A-Za-z0-9+/=]+$/.test(image))) {
