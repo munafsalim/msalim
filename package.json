@@ -5,7 +5,8 @@
   "type": "module",
   "description": "وكيل ذكي بالصوت والصورة - تحچي وياه ويجاوبك",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
   },
   "engines": { "node": ">=22" },
   "dependencies": {
