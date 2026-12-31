@@ -23,7 +23,7 @@ async function freePort() {
 async function start(t, env = {}) {
   const port = await freePort();
   const clean = { ...process.env };
-  for (const key of ["ACCESS_CODE", "DASHBOARD_DATA_FILE", "RENDER", "SPACE_ID"]) delete clean[key];
+  for (const key of ["ACCESS_CODE", "DASHBOARD_DATA_FILE", "DASHBOARD_SOURCE", "RENDER", "SPACE_ID"]) delete clean[key];
   const server = spawn(process.execPath, ["server.js"], {
     cwd: root,
     env: { ...clean, ...env, PORT: String(port) },
@@ -79,6 +79,13 @@ test("reads a replacement file on each request, and never falls back to samples"
   const broken = await get();
   assert.equal(broken.status, 500);
   assert.deepEqual(Object.keys(await broken.json()), ["error"]);
+});
+
+test("a database that is not set up gives an error, not samples", async (t) => {
+  const get = await start(t, { DASHBOARD_SOURCE: "database" });
+  const res = await get();
+  assert.equal(res.status, 500);
+  assert.deepEqual(Object.keys(await res.json()), ["error"]);
 });
 
 test("reports each problem in a bad file", async () => {

@@ -1,17 +1,21 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readDatabase } from "./dashboard-db.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SAMPLE_FILE = path.join(here, "data", "dashboard.sample.json");
 const UNITS = ["currency", "count", "percent"];
 
 /**
- * Where the figures come from. To move to Excel or a database, replace the body
- * of this function with one that returns the same shape (see data/README.md).
- * Everything it returns is validated below before it reaches the dashboard.
+ * Where the figures come from: a JSON file, or a database when
+ * DASHBOARD_SOURCE=database. Every source returns the same shape (see
+ * data/README.md), and is validated below before it reaches the dashboard.
  */
 async function readSource() {
+  const source = process.env.DASHBOARD_SOURCE || "file";
+  if (source === "database") return readDatabase();
+  if (source !== "file") throw new Error(`DASHBOARD_SOURCE must be file or database, not "${source}"`);
   // Read on every request, so replacing the file needs no restart.
   const file = process.env.DASHBOARD_DATA_FILE || SAMPLE_FILE;
   // Excel and Notepad on Windows may save a byte order mark, which JSON rejects.

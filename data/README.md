@@ -1,6 +1,6 @@
 # بيانات لوحة المعلومات
 
-الصفحة تاخذ أرقامها من `GET /api/dashboard`، والسيرفر يقراها من ملف JSON واحد.
+الصفحة تاخذ أرقامها من `GET /api/dashboard`، والسيرفر يقراها من ملف JSON واحد أو من قاعدة بيانات.
 
 > **كل الأرقام في `dashboard.sample.json` وهمية**، والمؤشرات نفسها تخمين لحد ما تحدد الإدارة المؤشرات المطلوبة.
 > المستودع عام على GitHub، فلا ترفع أرقام حقيقية. ملف `.gitignore` يتجاهل أي ملف ثاني بهذا المجلد.
@@ -80,4 +80,50 @@ DASHBOARD_DATA_FILE=data/dashboard.json
 
 السيرفر يقرا الملف بكل طلب، فتبديل محتواه ما يحتاج إعادة تشغيل. تغيير `.env` نفسه يحتاج.
 
-**Excel أو قاعدة بيانات:** بدّل محتوى الدالة `readSource` بملف `dashboard-data.js` حتى ترجّع نفس الصيغة. الفحص والصفحة يبقون مثل ما هم.
+## قاعدة بيانات (قراءة فقط)
+
+> نوع قاعدة البيانات ما محدد بعد، فالاتصال الفعلي ينضاف بقائمة `DRIVERS` بملف `dashboard-db.js`. لحد ذاك الوقت يرجع السيرفر خطأ إذا اخترت هذا المصدر.
+
+1. اطلب من مسؤول قاعدة البيانات **حساب للقراءة فقط**، ويفضّل على الجداول المطلوبة وحدها. هذا هو الضمان الحقيقي. التطبيق يرفض أي استعلام مو `SELECT`، بس هذا حاجز إضافي وما يعوّض عن الحساب.
+2. اكتب معلومات الاتصال بملف `.env` (المتغيرات موجودة بـ `.env.example`) وضيف `DASHBOARD_SOURCE=database`.
+3. اكتب الاستعلامات بملف `data/dashboard.queries.json`.
+
+الملفين يبقون على الجهاز وما ينرفعون لـ GitHub. لا تكتب عناوين سيرفرات أو أسماء جداول أو كلمات مرور بأي ملف ثاني.
+
+مثال بأسماء وهمية:
+
+```json
+{
+  "title": "لوحة معلومات الإدارة",
+  "currency": "IQD",
+  "asOfSql": "SELECT '2026-11-30' AS as_of FROM example_dates",
+  "kpis": [
+    {
+      "id": "revenue",
+      "label": "الإيرادات",
+      "unit": "currency",
+      "goodDirection": "up",
+      "sql": "SELECT this_month AS value, last_month AS previous, NULL AS target FROM example_revenue"
+    }
+  ],
+  "charts": [
+    {
+      "id": "revenue_vs_expenses",
+      "title": "الإيرادات والمصروفات",
+      "kind": "trend",
+      "unit": "currency",
+      "sql": "SELECT month_text AS label, revenue, expenses FROM example_months ORDER BY month_text",
+      "series": [
+        { "id": "revenue", "label": "الإيرادات", "column": "revenue" },
+        { "id": "expenses", "label": "المصروفات", "column": "expenses" }
+      ]
+    }
+  ]
+}
+```
+
+- `asOfSql` يرجّع عمود `as_of` كنص `YYYY-MM-DD`.
+- استعلام المؤشر يرجّع صف واحد بيه `value` و`previous` و`target`.
+- استعلام الرسم يرجّع صف لكل عنصر: عمود `label` كنص، وعمود لكل سلسلة.
+- كل استعلام جملة `SELECT` وحدة، بدون `;` وبدون تعليقات.
+- النتيجة تنحفظ بالذاكرة 5 دقايق، حتى ما يزيد الضغط على قاعدة البيانات.
