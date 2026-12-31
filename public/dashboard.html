@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة مؤشرات الإدارة</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard" data-state="idle">
+  <header>
+    <h1 id="title" class="brand">لوحة مؤشرات الإدارة</h1>
+    <p id="asOf" class="as-of"></p>
+  </header>
+
+  <main>
+    <p id="sampleNote" class="sample-note" hidden>
+      <strong>أرقام تجريبية</strong>
+      <span>جميع الأرقام في هذه الصفحة غير حقيقية ووُضعت للعرض فقط. المؤشرات نفسها مقترحة ولم تعتمدها الإدارة بعد.</span>
+    </p>
+
+    <p id="message" class="message" role="status">جارٍ تحميل البيانات…</p>
+    <button id="retry" class="button" type="button" hidden>إعادة المحاولة</button>
+
+    <section id="kpis" class="kpis" aria-label="المؤشرات الرئيسية"></section>
+    <section id="charts" class="charts" aria-label="الرسوم البيانية"></section>
+  </main>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
