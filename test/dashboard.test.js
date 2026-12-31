@@ -49,11 +49,16 @@ test("serves the sample figures, marked as samples", async (t) => {
 
 test("requires the access code when one is set", async (t) => {
   const get = await start(t, { ACCESS_CODE: "right" });
-  const denied = await get({ "x-access-code": "wrong" });
-  assert.equal(denied.status, 403);
+  const denied = await get();
+  assert.equal(denied.status, 401);
   assert.equal((await denied.json()).needCode, true);
-  assert.equal((await get()).status, 403);
-  assert.equal((await get({ "x-access-code": "right" })).status, 200);
+  const login = await fetch(new URL("/login", denied.url), {
+    method: "POST",
+    body: new URLSearchParams({ code: "right" }),
+    redirect: "manual",
+  });
+  const cookie = login.headers.get("set-cookie").split(";")[0];
+  assert.equal((await get({ cookie })).status, 200);
 });
 
 test("refuses to serve figures when hosted without an access code", async (t) => {
