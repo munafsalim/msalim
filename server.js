@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import Anthropic from "@anthropic-ai/sdk";
+import { loadDashboard } from "./dashboard-data.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -138,6 +139,23 @@ app.post("/api/chat", async (req, res) => {
       error = "السيرفر ما گدر يوصل لـ Claude. تأكد من الإنترنت.";
     }
     res.status(status).json({ error });
+  }
+});
+
+// Management figures. The format is documented in data/README.md.
+app.get("/api/dashboard", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  if (HOSTED && !ACCESS_CODE) {
+    return res.status(503).json({ error: "التطبيق مرفوع بدون رمز دخول. ضيف ACCESS_CODE بإعدادات الاستضافة." });
+  }
+  if (ACCESS_CODE && !codeMatches(req.get("x-access-code"))) {
+    return res.status(403).json({ error: "رمز الدخول غلط.", needCode: true });
+  }
+  try {
+    res.json(await loadDashboard());
+  } catch (err) {
+    console.error("dashboard data error:", err?.message ?? err);
+    res.status(500).json({ error: "ما گدرنا نقرا بيانات لوحة المعلومات. راجع سجل السيرفر." });
   }
 });
 

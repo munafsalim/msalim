@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "sample": true,
+  "title": "لوحة معلومات الإدارة",
+  "asOf": "2026-11-30",
+  "currency": "IQD",
+  "kpis": [
+    {
+      "id": "revenue",
+      "label": "الإيرادات",
+      "unit": "currency",
+      "value": 510000000,
+      "previous": 492000000,
+      "target": 500000000,
+      "goodDirection": "up"
+    },
+    {
+      "id": "expenses",
+      "label": "المصروفات",
+      "unit": "currency",
+      "value": 372000000,
+      "previous": 366000000,
+      "target": 370000000,
+      "goodDirection": "down"
+    },
+    {
+      "id": "net_profit",
+      "label": "صافي الربح",
+      "unit": "currency",
+      "value": 138000000,
+      "previous": 126000000,
+      "target": 130000000,
+      "goodDirection": "up"
+    },
+    {
+      "id": "cash",
+      "label": "الرصيد النقدي",
+      "unit": "currency",
+      "value": 1230000000,
+      "previous": 1150000000,
+      "target": null,
+      "goodDirection": "up"
+    },
+    {
+      "id": "overdue_receivables",
+      "label": "الذمم المتأخرة",
+      "unit": "currency",
+      "value": 198000000,
+      "previous": 205000000,
+      "target": 180000000,
+      "goodDirection": "down"
+    },
+    {
+      "id": "customer_satisfaction",
+      "label": "رضا الزبائن",
+      "unit": "percent",
+      "value": 85,
+      "previous": 84.5,
+      "target": 85,
+      "goodDirection": "up"
+    }
+  ],
+  "charts": [
+    {
+      "id": "revenue_vs_expenses",
+      "title": "الإيرادات والمصروفات",
+      "kind": "trend",
+      "unit": "currency",
+      "labels": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "الإيرادات",
+          "values": [410000000, 398000000, 425000000, 440000000, 452000000, 447000000, 463000000, 471000000, 468000000, 485000000, 492000000, 510000000]
+        },
+        {
+          "id": "expenses",
+          "label": "المصروفات",
+          "values": [322000000, 318000000, 331000000, 335000000, 349000000, 352000000, 347000000, 355000000, 361000000, 358000000, 366000000, 372000000]
+        }
+      ]
+    },
+    {
+      "id": "net_profit_trend",
+      "title": "صافي الربح",
+      "kind": "trend",
+      "unit": "currency",
+      "labels": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"],
+      "series": [
+        {
+          "id": "net_profit",
+          "label": "صافي الربح",
+          "values": [88000000, 80000000, 94000000, 105000000, 103000000, 95000000, 116000000, 116000000, 107000000, 127000000, 126000000, 138000000]
+        }
+      ]
+    },
+    {
+      "id": "revenue_by_department",
+      "title": "الإيرادات حسب القسم",
+      "kind": "breakdown",
+      "unit": "currency",
+      "labels": ["قسم أ", "قسم ب", "قسم ج", "قسم د"],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "الإيرادات",
+          "values": [204000000, 143000000, 102000000, 61000000]
+        }
+      ]
+    },
+    {
+      "id": "overdue_by_age",
+      "title": "الذمم المتأخرة حسب المدة",
+      "kind": "breakdown",
+      "unit": "currency",
+      "labels": ["1-30 يوم", "31-60 يوم", "61-90 يوم", "أكثر من 90 يوم"],
+      "series": [
+        {
+          "id": "overdue",
+          "label": "الذمم المتأخرة",
+          "values": [92000000, 51000000, 32000000, 23000000]
+        }
+      ]
+    }
+  ]
+}
