@@ -18,6 +18,8 @@ const STATUS = {
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const synth = window.speechSynthesis;
 
+localStorage.removeItem("accessCode"); // older versions kept the code here
+
 const history = []; // [{ role: "user" | "assistant", text }]
 let state = "idle";
 let inCall = false; // hands-free loop: listen -> think -> speak -> listen
@@ -227,20 +229,13 @@ async function send(text) {
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Access-Code": localStorage.getItem("accessCode") || "" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: history, image: captureFrame() }),
       signal: abortCtl.signal,
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      if (body.needCode) {
-        const code = prompt("اكتب رمز الدخول:");
-        if (code) {
-          localStorage.setItem("accessCode", code.trim());
-          history.pop();
-          return void send(text);
-        }
-      }
+      if (body.needCode) return void location.reload(); // sign-in expired: the server shows the code page
       throw new Error(body.error || "صار خطأ بالسيرفر.");
     }
     const reader = res.body.getReader();

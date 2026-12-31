@@ -1,2 +1,6 @@
 node_modules/
 .env
+# The repository is public: only the sample figures may be committed.
+data/*
+!data/README.md
+!data/dashboard.sample.json

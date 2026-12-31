@@ -5,11 +5,13 @@
   "type": "module",
   "description": "وكيل ذكي بالصوت والصورة - تحچي وياه ويجاوبك",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
   },
   "engines": { "node": ">=22" },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "oracledb": "^6.10.0"
   }
 }
