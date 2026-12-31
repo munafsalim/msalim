@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
+import { connectOracle } from "./dashboard-db-oracle.js";
 
 // Database types the dashboard can connect to. Each entry is a function
 //   connect({ host, port, database, user, password, timeoutMs })
 // that opens a read-only session and returns { query(sql) → rows, close() }.
-// The driver must also stop any query that runs longer than timeoutMs.
-const DRIVERS = {};
+// The driver must also stop waiting for the database after timeoutMs.
+const DRIVERS = { oracle: connectOracle };
 
 const TIMEOUT_MS = 30_000;
 // The figures are monthly, so the database is asked at most once in this time,
@@ -89,7 +90,7 @@ export function cached(load, ms = CACHE_MS) {
 export const readDatabase = cached(async () => {
   const env = process.env;
   const type = env.DASHBOARD_DB_TYPE;
-  if (!Object.hasOwn(DRIVERS, type ?? "")) throw new Error(`database type "${type ?? ""}" is not supported yet`);
+  if (!Object.hasOwn(DRIVERS, type ?? "")) throw new Error(`database type "${type ?? ""}" is not supported`);
   for (const key of ["HOST", "NAME", "USER", "PASSWORD", "QUERIES_FILE"]) {
     if (!env[`DASHBOARD_DB_${key}`]) throw new Error(`DASHBOARD_DB_${key} is not set`);
   }

@@ -2,7 +2,7 @@ FROM node:22-slim
 WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev
-COPY server.js access.js dashboard-data.js dashboard-db.js ./
+COPY server.js access.js dashboard-data.js dashboard-db.js dashboard-db-oracle.js ./
 COPY data/dashboard.sample.json ./data/
 COPY public ./public
 ENV PORT=7860
